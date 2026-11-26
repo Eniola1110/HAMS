@@ -13,7 +13,7 @@ const authorizeRoles = (...allowedRoles) => {
       })
     }
 
-    next()
+    next() 
   }
 }
 

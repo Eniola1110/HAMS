@@ -20,4 +20,5 @@ router.put('/rooms/:id', verifyToken, authorizeRoles('admin'), updateRoom)
 router.delete('/rooms/:id', verifyToken, authorizeRoles('admin'),deleteRoom)
 router.get('/rooms', verifyToken, authorizeRoles('admin'), getAllRooms)
 router.get('/dashboard-stats', verifyToken, authorizeRoles('admin'), getDashboardStats)
+
 module.exports = router
