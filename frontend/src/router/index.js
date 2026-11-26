@@ -7,12 +7,17 @@ import AuthLayout from '../layouts/AuthLayout.vue'
 import LoginView from '../views/auth/LoginView.vue'
 import RegisterView from '../views/auth/RegisterView.vue'
 import AdminLogin from '../views/auth/AdminLoginView.vue'
-import AdminDashboard from '../views/admin/AdminDashboard.vue'
 import StudentDashboard from '../views/student/StudentDashboard.vue'
 import StudentLayout from '../layouts/StudentLayout.vue'
 import ApplyHostel from '../views/student/ApplyHostel.vue'
 import ApplicationHistory from '../views/student/ApplicationHistory.vue'
 import StudentProfile from '../views/student/StudentProfile.vue'
+import AdminLayout from '../layouts/AdminLayout.vue'
+import AdminDashboard from '../views/admin/AdminDashboard.vue'
+import AdminApplications from '../views/admin/AdminApplications.vue'
+import AdminHostels from '../views/admin/AdminHostels.vue'
+import AdminRooms from '../views/admin/AdminRooms.vue'
+import AdminProfile from '../views/admin/AdminProfile.vue'
 
 const routes = [
   // Landing page
@@ -102,15 +107,44 @@ const routes = [
 
   // Admin dashboard
   {
-    path: '/admin/dashboard',
-    name: 'AdminDashboard',
-    component: AdminDashboard,
-    meta: {
-      requiresAuth: true,
-      allowedRoles: ['admin']
-    }
+  path: '/admin',
+  component: AdminLayout,
+  meta: {
+    requiresAuth: true,
+    allowedRoles: ['admin']
   },
-
+  children: [
+    {
+      path: '',
+      redirect: '/admin/dashboard'
+    },
+    {
+      path: 'dashboard',
+      name: 'AdminDashboard',
+      component: AdminDashboard
+    },
+    {
+      path: 'applications',
+      name: 'AdminApplications',
+      component: AdminApplications
+    },
+    {
+      path: 'hostels',
+      name: 'AdminHostels',
+      component: AdminHostels
+    },
+    {
+      path: 'rooms',
+      name: 'AdminRooms',
+      component: AdminRooms
+    },
+    {
+      path: 'profile',
+      name: 'AdminProfile',
+      component: AdminProfile
+    }
+  ]
+},
   // Unknown page
   {
     path: '/:pathMatch(.*)*',
