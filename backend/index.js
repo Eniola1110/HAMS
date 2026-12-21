@@ -10,12 +10,14 @@ const app = express()
 
 const db = require('./config/db')
 
+const db = require('./config/db')
+
 db.query('SELECT 1')
   .then(() => {
     console.log('MySQL database connected successfully')
   })
   .catch((err) => {
-    console.error('MySQL connection failed:', err.message)
+    console.error('MySQL connection error details:', err)
   })
 
 app.use(cors())
