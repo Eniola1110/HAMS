@@ -125,7 +125,7 @@
 .brand-subtitle {
   color: var(--text-secondary);
   margin-top: 5px;
-  font-size: 14px;
+  /* font-size: 14px; */
 }
 
 .welcome-section {

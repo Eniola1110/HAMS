@@ -1,9 +1,8 @@
-
 <script setup>
 import { ref, onMounted } from 'vue'
 import api from '../../services/api.js'
 
-const applications = ref([])
+const applications = ref([]) 
 const loading = ref(true)
 const errorMessage = ref('')
 const successMessage = ref('')

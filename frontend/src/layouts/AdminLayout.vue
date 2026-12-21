@@ -1,4 +1,3 @@
-
 <script setup>
 import { ref } from 'vue'
 import { useRouter, useRoute, RouterLink, RouterView } from 'vue-router'
