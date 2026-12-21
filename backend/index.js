@@ -10,8 +10,6 @@ const app = express()
 
 const db = require('./config/db')
 
-const db = require('./config/db')
-
 db.query('SELECT 1')
   .then(() => {
     console.log('MySQL database connected successfully')
